@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تحلیل بازی والیبال - حرکت پاسور در مناطق</title>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#007bff">
+    <link rel="icon" href="/icon-192.png">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            line-height: 1.4;
+        }
+        .main-header {
+            background: linear-gradient(90deg, #007bff, #0056b3);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 1.5em;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            position: relative;
+        }
+        .sub-header {
+            background: #007bff;
+            color: white;
+            padding: 10px;
+            font-size: 1.1em;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 3px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        .sub-header button {
+            background: white;
+            color: #007bff;
+            border: none;
+            padding: 5px 8px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+        .sub-header button:hover {
+            background: #e9ecef;
+        }
+        form {
+            max-width: 400px;
+            margin: 20px auto;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        input[type="text"], select {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 16px;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            margin: 5px 0;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .nav-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px auto;
+            max-width: 400px;
+        }
+        .nav-buttons button {
+            width: auto;
+            padding: 10px 15px;
+            min-width: 80px;
+        }
+        .setter-container {
+            margin: 20px auto;
+            max-width: 600px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background-color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .setter-title {
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #007bff;
+            text-align: center;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: center;
+        }
+        th {
+            background-color: #007bff;
+            color: white;
+        }
+        .action-buttons {
+            white-space: nowrap;
+        }
+        .action-btn {
+            padding: 5px 8px;
+            margin: 0 2px;
+            font-size: 12px;
+            border-radius: 3px;
+            cursor: pointer;
+            border: none;
+        }
+        .add-btn {
+            background-color: #28a745;
+            color: white;
+        }
+        .edit-btn {
+            background-color: #ffc107;
+            color: #000;
+            font-size: 16px;
+            padding: 5px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+        }
+        .save-btn {
+            background-color: #28a745;
+            color: white;
+        }
+        .cancel-btn {
+            background-color: #dc3545;
+            color: white;
+        }
+        .report-btn {
+            background-color: #17a2b8;
+            color: white;
+            width: auto;
+            padding: 8px 12px;
+            margin: 5px auto;
+            display: block;
+        }
+        .report-btn:hover {
+            background-color: #138496;
+        }
+        .analysis-section {
+            margin-top: 15px;
+            padding: 10px;
+            background-color: #e9ecef;
+            border-radius: 4px;
+            display: none;
+        }
+        .analysis-section.open {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .analysis-section h4 {
+            margin-top: 0;
+            color: #495057;
+        }
+        .analysis-section p {
+            margin: 5px 0;
+            font-size: 14px;
+        }
+        .set-analysis {
+            margin: 20px auto;
+            max-width: 600px;
+            padding: 15px;
+            background: #fff3cd;
+            border-radius: 8px;
+            border: 1px solid #ffeaa7;
+        }
+        .sets-analysis {
+            margin: 20px auto;
+            max-width: 600px;
+            padding: 15px;
+            background: #fff3cd;
+            border-radius: 8px;
+            border: 1px solid #ffeaa7;
+        }
+        .set-report-btn {
+            background-color: #fd7e14;
+            color: white;
+            width: auto;
+            padding: 10px 20px;
+            margin: 10px auto;
+            display: block;
+        }
+        .set-report-btn:hover {
+            background-color: #e8630c;
+        }
+        .backup-section {
+            text-align: center;
+            margin: 20px auto;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            max-width: 400px;
+        }
+        .backup-btn {
+            background-color: #6f42c1;
+            color: white;
+            margin: 5px;
+        }
+        .backup-btn:hover {
+            background-color: #5a32a3;
+        }
+        .import-label {
+            background-color: #28a745;
+            color: white;
+            padding: 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            display: inline-block;
+            margin: 5px;
+        }
+        select {
+            width: 100%;
+            padding: 5px;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+        }
+        select:disabled {
+            background-color: #f5f5f5;
+            color: #999;
+        }
+        .hidden {
+            display: none;
+        }
+        .games-list {
+            max-width: 400px;
+            margin: 20px auto;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .game-card {
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 10px;
+            margin-bottom: 10px;
+            background-color: #f8f9fa;
+        }
+        .game-card button {
+            width: auto;
+            padding: 5px 10px;
+            margin-left: 10px;
+            background-color: #007bff;
+        }
+        .game-card button:hover {
+            background-color: #0056b3;
+        }
+        .delete-game {
+            background-color: #dc3545;
+            margin-left: 5px;
+        }
+        .delete-game:hover {
+            background-color: #c82333;
+        }
+        .ace-service {
+            background-color: #d4edda;
+            font-style: italic;
+        }
+        .pass-over-net {
+            background-color: #fff3cd;
+            font-style: italic;
+        }
+        .pro-analysis {
+            font-weight: bold;
+            color: #dc3545;
+            margin-top: 10px;
+        }
+        .jalali-picker {
+            position: relative;
+        }
+        .jalali-picker input {
+            cursor: pointer;
+        }
+        #jalali-picker-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+        }
+        .calendar-modal {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            max-width: 300px;
+            text-align: center;
+        }
+        .calendar-controls {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+        }
+        .calendar-grid div {
+            padding: 10px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        .calendar-grid div:hover {
+            background: #e9ecef;
+        }
+        .calendar-grid .selected {
+            background: #007bff;
+            color: white;
+        }
+        #pwa-install-btn {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #28a745;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            z-index: 100;
+            display: none;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            font-weight: bold;
+        }
+        #pwa-install-btn:hover {
+            background-color: #218838;
+        }
+        @media (max-width: 768px) {
+            .main-header {
+                font-size: 1.2em;
+                padding: 15px;
+            }
+            .sub-header {
+                font-size: 1em;
+                padding: 8px;
+            }
+            .sub-header button {
+                padding: 4px 8px;
+                font-size: 0.8em;
+            }
+            table {
+                font-size: 12px;
+            }
+            th, td {
+                padding: 5px;
+            }
+            .action-buttons button {
+                padding: 3px 5px;
+                font-size: 10px;
+                margin: 1px;
+            }
+            #pwa-install-btn {
+                padding: 8px 15px;
+                font-size: 0.9em;
+            }
+        }
+        /* رنگ‌بندی رالی‌ها */
+        .rally-0 {
+            background-color: #f8f9fa;
+        }
+        .rally-1 {
+            background-color: #e2e3e5;
+        }
+        .rally-2 {
+            background-color: #d4edda;
+        }
+        .rally-3 {
+            background-color: #fff3cd;
+        }
+        .rally-4 {
+            background-color: #f5c6cb;
+        }
+        .rally-5 {
+            background-color: #bee5eb;
+        }
+        /* و غیره، می‌توانید رنگ‌های بیشتری اضافه کنید */
+    </style>
+</head>
+<body>
+    <!-- صفحه اصلی -->
+    <div id="main-page">
+        <header class="main-header">
+            <h1>تحلیل حرفه‌ای بازی والیبال</h1>
+        </header>
+        <form id="game-form">
+            <label for="game-title">عنوان بازی:</label>
+            <input type="text" id="game-title" placeholder="عنوان بازی را وارد کنید" required>
+            <label for="team-name">نام تیم حریف:</label>
+            <input type="text" id="team-name" placeholder="نام تیم را وارد کنید" required>
+            <label for="game-date">تاریخ بازی (شمسی):</label>
+            <div class="jalali-picker">
+                <input type="text" id="game-date" placeholder="مثال: 1404/06/19" readonly required>
+            </div>
+            <button type="submit">شروع بازی جدید</button>
+        </form>
+
+        <!-- بخش بک‌آپ -->
+        <div class="backup-section">
+            <h3>وارد کردن بک‌آپ</h3>
+            <label class="import-label" for="import-file">وارد کردن فایل بک‌آپ (JSON)</label>
+            <input type="file" id="import-file" class="import-input hidden" accept=".json" onchange="importBackup(event)">
+        </div>
+
+        <!-- لیست بازی‌های قبلی -->
+        <div id="games-list" class="games-list hidden">
+            <h3>بازی‌های ذخیره‌شده</h3>
+            <div id="games-cards"></div>
+        </div>
+    </div>
+
+    <!-- صفحه ست‌ها -->
+    <div id="sets-nav" class="hidden">
+        <header class="sub-header">
+            <button onclick="goBackToMain()">برگشت</button>
+            <span id="game-header">مدیریت ست‌ها</span>
+            <div></div>
+        </header>
+        <div class="nav-buttons" id="sets-buttons"></div>
+        <div class="sets-analysis" id="sets-analysis-section">
+            <button class="set-report-btn" onclick="toggleSetsAnalysis()">گزارش کلی ست‌ها</button>
+            <div id="sets-analysis-content" class="analysis-section"></div>
+        </div>
+        <div class="backup-section">
+            <button class="backup-btn" onclick="exportAllSets()">بک‌آپ‌گیری از تمام ست‌ها</button>
+        </div>
+    </div>
+
+    <!-- صفحه ست -->
+    <div id="set-page" class="hidden">
+        <header class="sub-header">
+            <button onclick="goBackToSets()">برگشت</button>
+            <span id="set-header">تحلیل ست</span>
+            <div></div>
+        </header>
+        <div id="setter-tables-container"></div>
+        <div class="set-analysis" id="set-analysis-section">
+            <button class="set-report-btn" onclick="toggleSetAnalysis()">گزارش کلی ست</button>
+            <div id="set-analysis-content" class="analysis-section"></div>
+        </div>
+    </div>
+
+    <!-- ویجت تقویم شمسی -->
+    <div id="jalali-picker-overlay">
+        <div class="calendar-modal">
+            <div class="calendar-controls">
+                <button onclick="changeMonth(-1)">قبلی</button>
+                <span id="calendar-month-year"></span>
+                <button onclick="changeMonth(1)">بعدی</button>
+            </div>
+            <div class="calendar-grid" id="calendar-grid"></div>
+            <button onclick="closeCalendar()">بستن</button>
+        </div>
+    </div>
+
+    <!-- دکمه نصب PWA -->
+    <button id="pwa-install-btn">نصب برنامه</button>
+
+    <script>
+        let currentGame = null;
+        let currentSet = null;
+        let allGames = [];
+        const setters = ['Setter 1', 'Setter 6', 'Setter 5', 'Setter 4', 'Setter 3', 'Setter 2'];
+        const receiveOptions = ['+', '-', '=', '/', '0'];
+        const passOptions = ['2', '3', '4', 'P', '1', '0'];
+        const attackPathOptions = ['L (لاین)', 'C (زاویه)', 'B (بین دفاع)', 'T (جاخالی)', 'D (برخورد با دست دفاع)', '0'];
+        const attackResultOptions = ['+ (پوین)', '- (عدم پوین)', '= (ارور)', '0'];
+
+        // تقویم شمسی ساده
+        let currentJalaliYear = 1404;
+        let currentJalaliMonth = 6;
+        const jalaliMonths = ['فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور', 'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند'];
+        const jalaliDays = ['ش', 'ی', 'د', 'س', 'چ', 'پ', 'ج'];
+
+        function renderCalendar() {
+            const grid = document.getElementById('calendar-grid');
+            grid.innerHTML = '';
+            document.getElementById('calendar-month-year').textContent = `${jalaliMonths[currentJalaliMonth]} ${currentJalaliYear}`;
+            
+            // هدر روزهای هفته
+            jalaliDays.forEach(day => {
+                const div = document.createElement('div');
+                div.textContent = day;
+                grid.appendChild(div);
+            });
+
+            // محاسبه اولین روز ماه
+            const firstDay = new Date(currentJalaliYear + 621, currentJalaliMonth, 1).getDay();
+            const daysInMonth = (currentJalaliMonth < 6) ? 31 : (currentJalaliMonth < 11 || currentJalaliYear % 4 === 3) ? 30 : 29;
+
+            // جای خالی قبل از شروع ماه
+            for (let i = 0; i < firstDay; i++) {
+                const div = document.createElement('div');
+                grid.appendChild(div);
+            }
+
+            // روزهای ماه
+            for (let day = 1; day <= daysInMonth; day++) {
+                const div = document.createElement('div');
+                div.textContent = day;
+                div.onclick = () => selectDate(day);
+                grid.appendChild(div);
+            }
+        }
+
+        function changeMonth(delta) {
+            currentJalaliMonth += delta;
+            if (currentJalaliMonth < 0) {
+                currentJalaliMonth = 11;
+                currentJalaliYear--;
+            } else if (currentJalaliMonth > 11) {
+                currentJalaliMonth = 0;
+                currentJalaliYear++;
+            }
+            renderCalendar();
+        }
+
+        function selectDate(day) {
+            const dateStr = `${currentJalaliYear}/${(currentJalaliMonth + 1).toString().padStart(2, '0')}/${day.toString().padStart(2, '0')}`;
+            document.getElementById('game-date').value = dateStr;
+            closeCalendar();
+        }
+
+        function openCalendar() {
+            document.getElementById('jalali-picker-overlay').style.display = 'flex';
+            renderCalendar();
+        }
+
+        function closeCalendar() {
+            document.getElementById('jalali-picker-overlay').style.display = 'none';
+        }
+
+        document.getElementById('game-date').onclick = openCalendar;
+
+        // اعتبارسنجی تاریخ شمسی
+        function validateJalaliDate(dateStr) {
+            const parts = dateStr.split('/');
+            if (parts.length !== 3) return false;
+            const year = parseInt(parts[0]), month = parseInt(parts[1]), day = parseInt(parts[2]);
+            if (year < 1300 || year > 1500 || month < 1 || month > 12 || day < 1 || day > 31) return false;
+            return true;
+        }
+
+        // تبدیل شمسی به میلادی تقریبی
+        function jalaliToGregorian(jalaliStr) {
+            const parts = jalaliStr.split('/');
+            const year = parseInt(parts[0]), month = parseInt(parts[1]), day = parseInt(parts[2]);
+            return new Date(year + 621, month - 1, day).toISOString().split('T')[0];
+        }
+
+        // تبدیل میلادی به شمسی تقریبی
+        function toJalali(miladiDate) {
+            const d = new Date(miladiDate);
+            const year = d.getFullYear() - 621;
+            const month = d.getMonth() + 1;
+            const day = d.getDate();
+            return `${year}/${month.toString().padStart(2, '0')}/${day.toString().padStart(2, '0')}`;
+        }
+
+        // بارگذاری بازی‌ها
+        function loadAllGames() {
+            const saved = localStorage.getItem('volleyballGames');
+            allGames = saved ? JSON.parse(saved) : [];
+            displayGamesList();
+        }
+
+        // نمایش لیست بازی‌ها
+        function displayGamesList() {
+            const container = document.getElementById('games-cards');
+            const listDiv = document.getElementById('games-list');
+            if (allGames.length === 0) {
+                listDiv.classList.add('hidden');
+                return;
+            }
+            container.innerHTML = '';
+            allGames.forEach((game, index) => {
+                const date = toJalali(game.date);
+                const card = document.createElement('div');
+                card.className = 'game-card';
+                card.innerHTML = `
+                    <strong>عنوان: ${game.title} - تیم: ${game.team} - تاریخ: ${date}</strong>
+                    <button onclick="loadGame(${index})">بارگذاری</button>
+                    <button class="delete-game" onclick="deleteGame(${index})">حذف</button>
+                `;
+                container.appendChild(card);
+            });
+            listDiv.classList.remove('hidden');
+        }
+
+        // وارد کردن بک‌آپ
+        function importBackup(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const importedGames = JSON.parse(e.target.result);
+                    if (Array.isArray(importedGames)) {
+                        allGames = allGames.concat(importedGames);
+                    } else {
+                        allGames.push(importedGames);
+                    }
+                    saveAllGames();
+                    loadAllGames();
+                    alert('بک‌آپ با موفقیت وارد شد!');
+                } catch (err) {
+                    alert('خطا در وارد کردن فایل: ' + err.message);
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        // بک‌آپ‌گیری از تمام ست‌ها
+        function exportAllSets() {
+            const dataStr = JSON.stringify(allGames, null, 2);
+            const filename = currentGame ? `${currentGame.title}-backup.json` : 'volleyball-backup.json';
+            downloadFile(dataStr, filename);
+        }
+
+        // دانلود فایل
+        function downloadFile(content, filename) {
+            const blob = new Blob([content], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // بارگذاری یک بازی
+        function loadGame(index) {
+            currentGame = JSON.parse(JSON.stringify(allGames[index]));
+            const date = toJalali(currentGame.date);
+            document.getElementById('game-header').textContent = `عنوان: ${currentGame.title} - تیم: ${currentGame.team} - تاریخ: ${date}`;
+            createSetsButtons();
+            document.getElementById('main-page').classList.add('hidden');
+            document.getElementById('sets-nav').classList.remove('hidden');
+            document.getElementById('set-page').classList.add('hidden');
+        }
+
+        // حذف بازی
+        function deleteGame(index) {
+            if (confirm('آیا مطمئن هستید؟')) {
+                allGames.splice(index, 1);
+                saveAllGames();
+                displayGamesList();
+            }
+        }
+
+        // ذخیره تمام بازی‌ها
+        function saveAllGames() {
+            localStorage.setItem('volleyballGames', JSON.stringify(allGames));
+        }
+
+        // فرم بازی جدید
+        document.getElementById('game-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const gameTitle = document.getElementById('game-title').value.trim();
+            const teamName = document.getElementById('team-name').value.trim();
+            const gameDateStr = document.getElementById('game-date').value.trim();
+            
+            if (!gameTitle || !teamName || !gameDateStr || !validateJalaliDate(gameDateStr)) {
+                alert('لطفاً فیلدها را به درستی پر کنید (تاریخ شمسی معتبر: YYYY/MM/DD).');
+                return;
+            }
+
+            const gameDate = jalaliToGregorian(gameDateStr);
+
+            currentGame = { 
+                title: gameTitle,
+                team: teamName, 
+                date: gameDate,
+                sets: [
+                    { name: 'ست ۱', data: {}, rallyCounter: 0 },
+                    { name: 'ست ۲', data: {}, rallyCounter: 0 },
+                    { name: 'ست ۳', data: {}, rallyCounter: 0 },
+                    { name: 'ست ۴', data: {}, rallyCounter: 0 },
+                    { name: 'ست ۵', data: {}, rallyCounter: 0 }
+                ] 
+            };
+
+            allGames.push(JSON.parse(JSON.stringify(currentGame)));
+            saveAllGames();
+
+            const date = gameDateStr;
+            document.getElementById('game-header').textContent = `عنوان: ${gameTitle} - تیم: ${teamName} - تاریخ: ${date}`;
+            createSetsButtons();
+            
+            document.getElementById('main-page').classList.add('hidden');
+            document.getElementById('sets-nav').classList.remove('hidden');
+            document.getElementById('set-page').classList.add('hidden');
+        });
+
+        // ایجاد دکمه‌های ست‌ها
+        function createSetsButtons() {
+            const container = document.getElementById('sets-buttons');
+            container.innerHTML = '';
+            currentGame.sets.forEach((set, index) => {
+                const btn = document.createElement('button');
+                btn.textContent = set.name;
+                btn.onclick = () => loadSet(index);
+                container.appendChild(btn);
+            });
+        }
+
+        // بارگذاری ست
+        function loadSet(setIndex) {
+            currentSet = setIndex;
+            const date = toJalali(currentGame.date);
+            document.getElementById('set-header').textContent = `عنوان: ${currentGame.title} - تیم: ${currentGame.team} - ${currentGame.sets[setIndex].name} - تاریخ: ${date}`;
+            loadAllSetterTables();
+            document.getElementById('sets-nav').classList.add('hidden');
+            document.getElementById('set-page').classList.remove('hidden');
+            updateSetAnalysis();
+        }
+
+        // بارگذاری تمام جداول setter
+        function loadAllSetterTables() {
+            const container = document.getElementById('setter-tables-container');
+            container.innerHTML = '';
+            setters.forEach(setter => {
+                const setterDiv = createSetterTable(setter, currentSet);
+                container.appendChild(setterDiv);
+            });
+            saveGameData();
+        }
+
+        // ایجاد جدول برای setter
+        function createSetterTable(setterName, setIndex) {
+            const setterDiv = document.createElement('div');
+            setterDiv.className = 'setter-container';
+
+            const title = document.createElement('h3');
+            title.className = 'setter-title';
+            title.textContent = `${setterName} - ${currentGame.sets[setIndex].name}`;
+            setterDiv.appendChild(title);
+
+            const table = document.createElement('table');
+            const thead = document.createElement('thead');
+            const headerRow = document.createElement('tr');
+            const headers = ['دریافت و توپگیری', 'پاس', 'مسیر اسبک', 'نتیجه حمله'];
+            headers.forEach(headerText => {
+                const th = document.createElement('th');
+                th.textContent = headerText;
+                headerRow.appendChild(th);
+            });
+            thead.appendChild(headerRow);
+            table.appendChild(thead);
+
+            const tbody = document.createElement('tbody');
+            table.appendChild(tbody);
+
+            const addMoveBtn = document.createElement('button');
+            addMoveBtn.className = 'add-btn action-btn';
+            addMoveBtn.textContent = 'اضافه کردن حرکت جدید';
+            addMoveBtn.onclick = () => addRowToTable(tbody, setterName, setIndex);
+
+            const saveRallyBtn = document.createElement('button');
+            saveRallyBtn.className = 'save-btn action-btn';
+            saveRallyBtn.textContent = 'ذخیره رالی';
+            saveRallyBtn.onclick = () => saveRally(tbody, setterName, setIndex);
+
+            loadExistingRows(tbody, setterName, setIndex);
+
+            setterDiv.appendChild(table);
+            setterDiv.appendChild(addMoveBtn);
+            setterDiv.appendChild(saveRallyBtn);
+
+            const reportBtn = document.createElement('button');
+            reportBtn.className = 'report-btn';
+            reportBtn.textContent = 'گزارش موقعیت';
+            reportBtn.onclick = () => toggleAnalysis(setterName, setIndex);
+            setterDiv.appendChild(reportBtn);
+
+            const analysisDiv = document.createElement('div');
+            analysisDiv.className = 'analysis-section';
+            analysisDiv.id = `analysis-${setterName.replace(' ', '-').toLowerCase()}-${setIndex}`;
+            setterDiv.appendChild(analysisDiv);
+
+            return setterDiv;
+        }
+
+        // toggle گزارش موقعیت
+        function toggleAnalysis(setterName, setIndex) {
+            const analysisDiv = document.getElementById(`analysis-${setterName.replace(' ', '-').toLowerCase()}-${setIndex}`);
+            analysisDiv.classList.toggle('open');
+            updateAnalysis(setterName, setIndex);
+        }
+
+        // toggle گزارش کلی ست
+        function toggleSetAnalysis() {
+            const content = document.getElementById('set-analysis-content');
+            content.classList.toggle('open');
+            updateSetAnalysis();
+        }
+
+        // toggle گزارش کلی ست‌ها
+        function toggleSetsAnalysis() {
+            const content = document.getElementById('sets-analysis-content');
+            content.classList.toggle('open');
+            updateSetsAnalysis();
+        }
+
+        // اضافه کردن ردیف جدید (حرکت)
+        function addRowToTable(tbody, setterName, setIndex) {
+            const row = document.createElement('tr');
+            row.dataset.setter = setterName;
+            row.dataset.set = setIndex;
+            row.dataset.editing = 'true';
+            row.dataset.isAce = 'false';
+
+            const receiveTd = createDropdownCell(row, receiveOptions, 'receive');
+            const passTd = createDropdownCell(row, passOptions, 'pass');
+            const attackPathTd = createDropdownCell(row, attackPathOptions, 'attackPath');
+            const attackResultTd = createDropdownCell(row, attackResultOptions, 'attackResult');
+
+            receiveTd.querySelector('select').onchange = function() {
+                if (this.value === '=' || this.value === '/') {
+                    passTd.querySelector('select').value = '0';
+                    passTd.querySelector('select').disabled = true;
+                    attackPathTd.querySelector('select').value = '0';
+                    attackPathTd.querySelector('select').disabled = true;
+                    attackResultTd.querySelector('select').value = '0';
+                    attackResultTd.querySelector('select').disabled = true;
+                    row.dataset.isAce = 'true';
+                } else {
+                    passTd.querySelector('select').disabled = false;
+                    attackPathTd.querySelector('select').disabled = false;
+                    attackResultTd.querySelector('select').disabled = false;
+                    row.dataset.isAce = 'false';
+                }
+            };
+
+            const actionTd = document.createElement('td');
+            actionTd.className = 'action-buttons';
+            const cancelBtn = document.createElement('button');
+            cancelBtn.className = 'cancel-btn action-btn';
+            cancelBtn.textContent = 'لغو';
+            cancelBtn.onclick = () => row.remove();
+            actionTd.appendChild(cancelBtn);
+            row.appendChild(actionTd);
+
+            tbody.appendChild(row);
+        }
+
+        // ذخیره رالی (تمام ردیف‌های editing)
+        function saveRally(tbody, setterName, setIndex) {
+            const editingRows = tbody.querySelectorAll('tr[data-editing="true"]');
+            if (editingRows.length === 0) return;
+
+            const rallyIndex = currentGame.sets[setIndex].rallyCounter || 0;
+            currentGame.sets[setIndex].rallyCounter = rallyIndex + 1;
+
+            if (!currentGame.sets[setIndex].data[setterName]) {
+                currentGame.sets[setIndex].data[setterName] = [];
+            }
+
+            editingRows.forEach(row => {
+                const selects = row.querySelectorAll('select');
+                let data = {
+                    receive: selects[0].value,
+                    pass: selects[1].value,
+                    attackPath: selects[2].value,
+                    attackResult: selects[3].value,
+                    rally: rallyIndex
+                };
+                if (data.receive === '=' || data.receive === '/') {
+                    data.pass = '0';
+                    data.attackPath = '0';
+                    data.attackResult = '0';
+                    row.classList.add(data.receive === '=' ? 'ace-service' : 'pass-over-net');
+                }
+                currentGame.sets[setIndex].data[setterName].push(data);
+                selects.forEach(select => {
+                    const val = select.value || 'نامشخص';
+                    select.parentNode.textContent = val;
+                });
+                row.dataset.editing = 'false';
+                row.classList.add(`rally-${rallyIndex % 6}`); // چرخش بین 6 رنگ
+                const actionTd = row.querySelector('.action-buttons');
+                actionTd.innerHTML = `<button class="edit-btn action-btn" onclick="editRow(this)">✏️</button>`;
+            });
+            saveGameData();
+            updateAnalysis(setterName, currentSet);
+            updateSetAnalysis();
+        }
+
+        // ایجاد سلول dropdown
+        function createDropdownCell(row, options, type) {
+            const td = document.createElement('td');
+            const select = document.createElement('select');
+            select.dataset.type = type;
+            options.forEach(option => {
+                const opt = document.createElement('option');
+                opt.value = option;
+                opt.textContent = option;
+                select.appendChild(opt);
+            });
+            td.appendChild(select);
+            row.appendChild(td);
+            return td;
+        }
+
+        // ویرایش ردیف
+        function editRow(btn) {
+            const row = btn.closest('tr');
+            row.dataset.editing = 'true';
+            const cells = row.querySelectorAll('td:not(.action-buttons)');
+            const receiveTd = cells[0];
+            const passTd = cells[1];
+            const attackPathTd = cells[2];
+            const attackResultTd = cells[3];
+
+            createDropdownCellFromText(receiveTd, receiveOptions, 'receive', row.dataset.receive || cells[0].textContent);
+            createDropdownCellFromText(passTd, passOptions, 'pass', row.dataset.pass || cells[1].textContent);
+            createDropdownCellFromText(attackPathTd, attackPathOptions, 'attackPath', row.dataset.attackPath || cells[2].textContent);
+            createDropdownCellFromText(attackResultTd, attackResultOptions, 'attackResult', row.dataset.attackResult || cells[3].textContent);
+
+            receiveTd.querySelector('select').onchange = function() {
+                if (this.value === '=' || this.value === '/') {
+                    passTd.querySelector('select').value = '0';
+                    passTd.querySelector('select').disabled = true;
+                    attackPathTd.querySelector('select').value = '0';
+                    attackPathTd.querySelector('select').disabled = true;
+                    attackResultTd.querySelector('select').value = '0';
+                    attackResultTd.querySelector('select').disabled = true;
+                    row.dataset.isAce = 'true';
+                } else {
+                    passTd.querySelector('select').disabled = false;
+                    attackPathTd.querySelector('select').disabled = false;
+                    attackResultTd.querySelector('select').disabled = false;
+                    row.dataset.isAce = 'false';
+                }
+            };
+            if (row.dataset.isAce === 'true') {
+                receiveTd.querySelector('select').value = row.dataset.receive || '=';
+                receiveTd.querySelector('select').onchange();
+            }
+
+            const actionTd = row.querySelector('.action-buttons');
+            actionTd.innerHTML = `
+                <button class="save-btn action-btn" onclick="updateRow(this)">ذخیره تغییرات</button>
+                <button class="cancel-btn action-btn" onclick="cancelEdit(this)">لغو</button>
+            `;
+        }
+
+        // ایجاد dropdown از متن
+        function createDropdownCellFromText(td, options, type, textValue) {
+            td.innerHTML = '';
+            const select = document.createElement('select');
+            select.dataset.type = type;
+            options.forEach(option => {
+                const opt = document.createElement('option');
+                opt.value = option;
+                opt.textContent = option;
+                if (option === textValue) opt.selected = true;
+                select.appendChild(opt);
+            });
+            td.appendChild(select);
+        }
+
+        // به‌روزرسانی ردیف
+        function updateRow(btn) {
+            const row = btn.closest('tr');
+            const selects = row.querySelectorAll('select');
+            let data = {
+                receive: selects[0].value,
+                pass: selects[1].value,
+                attackPath: selects[2].value,
+                attackResult: selects[3].value
+            };
+            if (data.receive === '=' || data.receive === '/') {
+                data.pass = '0';
+                data.attackPath = '0';
+                data.attackResult = '0';
+                row.classList.add(data.receive === '=' ? 'ace-service' : 'pass-over-net');
+            } else {
+                row.classList.remove('ace-service', 'pass-over-net');
+            }
+            const setterName = row.dataset.setter;
+            const setIndex = parseInt(row.dataset.set);
+            const rowIndex = Array.from(row.parentNode.children).indexOf(row);
+            if (currentGame.sets[setIndex].data[setterName]) {
+                currentGame.sets[setIndex].data[setterName][rowIndex] = data;
+            }
+            row.dataset.receive = data.receive;
+            row.dataset.pass = data.pass;
+            row.dataset.attackPath = data.attackPath;
+            row.dataset.attackResult = data.attackResult;
+            row.dataset.isAce = (data.receive === '=' || data.receive === '/') ? 'true' : 'false';
+            selects.forEach(select => {
+                const val = select.value || 'نامشخص';
+                select.parentNode.textContent = val;
+            });
+            row.dataset.editing = 'false';
+            const actionTd = row.querySelector('.action-buttons');
+            actionTd.innerHTML = `<button class="edit-btn action-btn" onclick="editRow(this)">✏️</button>`;
+            saveGameData();
+        }
+
+        // لغو ویرایش
+        function cancelEdit(btn) {
+            const row = btn.closest('tr');
+            const setterName = row.dataset.setter;
+            const setIndex = parseInt(row.dataset.set);
+            const rowIndex = Array.from(row.parentNode.children).indexOf(row);
+            const data = currentGame.sets[setIndex].data[setterName][rowIndex];
+            const cells = row.querySelectorAll('td:not(.action-buttons)');
+            cells[0].textContent = data.receive || 'نامشخص';
+            cells[1].textContent = data.pass || 'نامشخص';
+            cells[2].textContent = data.attackPath || 'نامشخص';
+            cells[3].textContent = data.attackResult || 'نامشخص';
+            if (data.receive === '=' || data.receive === '/') {
+                row.classList.add(data.receive === '=' ? 'ace-service' : 'pass-over-net');
+                row.dataset.isAce = 'true';
+            } else {
+                row.classList.remove('ace-service', 'pass-over-net');
+                row.dataset.isAce = 'false';
+            }
+            row.dataset.editing = 'false';
+            const actionTd = row.querySelector('.action-buttons');
+            actionTd.innerHTML = `<button class="edit-btn action-btn" onclick="editRow(this)">✏️</button>`;
+        }
+
+        // بارگذاری ردیف‌های موجود
+        function loadExistingRows(tbody, setterName, setIndex) {
+            const data = currentGame.sets[setIndex].data[setterName] || [];
+            data.forEach((rowData, index) => {
+                const row = document.createElement('tr');
+                row.dataset.setter = setterName;
+                row.dataset.set = setIndex;
+                row.dataset.editing = 'false';
+                row.dataset.index = index;
+                row.dataset.receive = rowData.receive;
+                row.dataset.pass = rowData.pass;
+                row.dataset.attackPath = rowData.attackPath;
+                row.dataset.attackResult = rowData.attackResult;
+                if (rowData.rally !== undefined) {
+                    row.classList.add(`rally-${rowData.rally % 6}`);
+                }
+                if (rowData.receive === '=' || rowData.receive === '/') {
+                    row.classList.add(rowData.receive === '=' ? 'ace-service' : 'pass-over-net');
+                    row.dataset.isAce = 'true';
+                }
+
+                const cells = ['receive', 'pass', 'attackPath', 'attackResult'];
+                cells.forEach(type => {
+                    const td = document.createElement('td');
+                    td.textContent = rowData[type] || 'نامشخص';
+                    row.appendChild(td);
+                });
+
+                const actionTd = document.createElement('td');
+                actionTd.className = 'action-buttons';
+                actionTd.innerHTML = `<button class="edit-btn action-btn" onclick="editRow(this)">✏️</button>`;
+                row.appendChild(actionTd);
+
+                tbody.appendChild(row);
+            });
+        }
+
+        // به‌روزرسانی تحلیل موقعیت (اصلاح‌شده)
+        function updateAnalysis(setterName, setIndex) {
+            const data = currentGame.sets[setIndex].data[setterName] || [];
+            const totalMoves = data.length;
+            if (totalMoves === 0) return;
+
+            let receivePlus = 0, receiveMinus = 0, receiveEq = 0, receiveZero = 0, receiveSlash = 0;
+            let passCount = {}, attackPathCount = {}, attackResultPlus = 0, attackResultMinus = 0, attackResultEq = 0, attackResultZero = 0;
+
+            data.forEach(row => {
+                if (row.receive === '+') receivePlus++;
+                else if (row.receive === '-') receiveMinus++;
+                else if (row.receive === '=') receiveEq++;
+                else if (row.receive === '0') receiveZero++;
+                else if (row.receive === '/') receiveSlash++;
+                if (row.pass && row.pass !== '0') passCount[row.pass] = (passCount[row.pass] || 0) + 1;
+                if (row.attackPath && row.attackPath !== '0') attackPathCount[row.attackPath] = (attackPathCount[row.attackPath] || 0) + 1;
+                if (row.attackResult === '+') attackResultPlus++;
+                else if (row.attackResult === '-') attackResultMinus++;
+                else if (row.attackResult === '=') attackResultEq++;
+                else if (row.attackResult === '0') attackResultZero++;
+            });
+
+            const receivePlusPct = ((receivePlus / totalMoves) * 100).toFixed(1);
+            const receiveMinusPct = ((receiveMinus / totalMoves) * 100).toFixed(1);
+            const receiveEqPct = ((receiveEq / totalMoves) * 100).toFixed(1);
+            const receiveSlashPct = ((receiveSlash / totalMoves) * 100).toFixed(1);
+            const passTotal = Object.values(passCount).reduce((a, b) => a + b, 0);
+            const pathTotal = Object.values(attackPathCount).reduce((a, b) => a + b, 0);
+            const attackTotal = attackResultPlus + attackResultMinus + attackResultEq + attackResultZero;
+            const attackPlusPct = ((attackResultPlus / attackTotal) * 100).toFixed(1);
+
+            let passPctStr = '';
+            for (const [k, v] of Object.entries(passCount)) {
+                passPctStr += `${k}: ${((v / passTotal) * 100).toFixed(1)}% `;
+            }
+
+            let pathPctStr = '';
+            for (const [k, v] of Object.entries(attackPathCount)) {
+                pathPctStr += `${k}: ${((v / pathTotal) * 100).toFixed(1)}% `;
+            }
+
+            const analysisDiv = document.getElementById(`analysis-${setterName.replace(' ', '-').toLowerCase()}-${setIndex}`);
+            if (analysisDiv) {
+                analysisDiv.innerHTML = `
+                    <h4>📊 تحلیل موقعیت ${setterName}</h4>
+                    <p><strong>عملکرد دریافت و توپگیری:</strong> +: ${receivePlusPct}% | -: ${receiveMinusPct}% | = (امتیاز مستقیم): ${receiveEqPct}% | /: ${receiveSlashPct}%</p>
+                    <p><strong>تقسیم پاس‌ها به مناطق:</strong> ${passPctStr || 'هیچ'}</p>
+                    <p><strong>مسیر اسبک:</strong> ${pathPctStr || 'هیچ'}</p>
+                    <p><strong>نتیجه حمله:</strong> +: ${attackPlusPct}% | -: ${((attackResultMinus / attackTotal) * 100).toFixed(1)}% | =: ${((attackResultEq / attackTotal) * 100).toFixed(1)}% | 0: ${((attackResultZero / attackTotal) * 100).toFixed(1)}%</p>
+                `;
+            }
+        }
+
+        // به‌روزرسانی تحلیل کلی ست (اصلاح‌شده)
+        function updateSetAnalysis() {
+            const setData = currentGame.sets[currentSet].data;
+            let totalMoves = 0, receivePlus = 0, receiveMinus = 0, receiveEq = 0, receiveSlash = 0;
+            let passCount = {}, attackPathCount = {}, attackResultPlus = 0, attackResultMinus = 0, attackResultEq = 0, attackResultZero = 0;
+
+            setters.forEach(setter => {
+                const data = setData[setter] || [];
+                totalMoves += data.length;
+                data.forEach(row => {
+                    if (row.receive === '+') receivePlus++;
+                    else if (row.receive === '-') receiveMinus++;
+                    else if (row.receive === '=') receiveEq++;
+                    else if (row.receive === '/') receiveSlash++;
+                    if (row.pass && row.pass !== '0') passCount[row.pass] = (passCount[row.pass] || 0) + 1;
+                    if (row.attackPath && row.attackPath !== '0') attackPathCount[row.attackPath] = (attackPathCount[row.attackPath] || 0) + 1;
+                    if (row.attackResult === '+') attackResultPlus++;
+                    else if (row.attackResult === '-') attackResultMinus++;
+                    else if (row.attackResult === '=') attackResultEq++;
+                    else if (row.attackResult === '0') attackResultZero++;
+                });
+            });
+
+            const receivePlusPct = ((receivePlus / totalMoves) * 100).toFixed(1);
+            const receiveMinusPct = ((receiveMinus / totalMoves) * 100).toFixed(1);
+            const receiveEqPct = ((receiveEq / totalMoves) * 100).toFixed(1);
+            const receiveSlashPct = ((receiveSlash / totalMoves) * 100).toFixed(1);
+            const passTotal = Object.values(passCount).reduce((a, b) => a + b, 0);
+            const pathTotal = Object.values(attackPathCount).reduce((a, b) => a + b, 0);
+            const attackTotal = attackResultPlus + attackResultMinus + attackResultEq + attackResultZero;
+            const attackPlusPct = ((attackResultPlus / attackTotal) * 100).toFixed(1);
+
+            let passPctStr = '';
+            for (const [k, v] of Object.entries(passCount)) {
+                passPctStr += `${k}: ${((v / passTotal) * 100).toFixed(1)}% `;
+            }
+
+            let pathPctStr = '';
+            for (const [k, v] of Object.entries(attackPathCount)) {
+                pathPctStr += `${k}: ${((v / pathTotal) * 100).toFixed(1)}% `;
+            }
+
+            const content = document.getElementById('set-analysis-content');
+            content.innerHTML = `
+                <h4>🏆 گزارش کلی ست ${currentGame.sets[currentSet].name}</h4>
+                <p><strong>عملکرد دریافت و توپگیری:</strong> +: ${receivePlusPct}% | -: ${receiveMinusPct}% | = (امتیاز مستقیم): ${receiveEqPct}% | /: ${receiveSlashPct}%</p>
+                <p><strong>تقسیم پاس‌ها به مناطق:</strong> ${passPctStr || 'هیچ'}</p>
+                <p><strong>مسیر اسبک:</strong> ${pathPctStr || 'هیچ'}</p>
+                <p><strong>نتیجه حمله:</strong> +: ${attackPlusPct}% | -: ${((attackResultMinus / attackTotal) * 100).toFixed(1)}% | =: ${((attackResultEq / attackTotal) * 100).toFixed(1)}% | 0: ${((attackResultZero / attackTotal) * 100).toFixed(1)}%</p>
+            `;
+        }
+
+        // به‌روزرسانی تحلیل کلی ست‌ها (اصلاح‌شده با بخش جدید)
+        function updateSetsAnalysis() {
+            let contentHtml = '<h4>🏆 گزارش کلی تمام ست‌ها</h4>';
+            currentGame.sets.forEach((set, setIndex) => {
+                const setData = set.data;
+                let totalMoves = 0, receivePlus = 0, receiveMinus = 0, receiveEq = 0, receiveSlash = 0;
+                let passCount = {}, attackPathCount = {}, attackResultPlus = 0, attackResultMinus = 0, attackResultEq = 0, attackResultZero = 0;
+
+                setters.forEach(setter => {
+                    const data = setData[setter] || [];
+                    totalMoves += data.length;
+                    data.forEach(row => {
+                        if (row.receive === '+') receivePlus++;
+                        else if (row.receive === '-') receiveMinus++;
+                        else if (row.receive === '=') receiveEq++;
+                        else if (row.receive === '/') receiveSlash++;
+                        if (row.pass && row.pass !== '0') passCount[row.pass] = (passCount[row.pass] || 0) + 1;
+                        if (row.attackPath && row.attackPath !== '0') attackPathCount[row.attackPath] = (attackPathCount[row.attackPath] || 0) + 1;
+                        if (row.attackResult === '+') attackResultPlus++;
+                        else if (row.attackResult === '-') attackResultMinus++;
+                        else if (row.attackResult === '=') attackResultEq++;
+                        else if (row.attackResult === '0') attackResultZero++;
+                    });
+                });
+
+                const receivePlusPct = ((receivePlus / totalMoves) * 100).toFixed(1) || 0;
+                const receiveMinusPct = ((receiveMinus / totalMoves) * 100).toFixed(1) || 0;
+                const receiveEqPct = ((receiveEq / totalMoves) * 100).toFixed(1) || 0;
+                const receiveSlashPct = ((receiveSlash / totalMoves) * 100).toFixed(1) || 0;
+                const passTotal = Object.values(passCount).reduce((a, b) => a + b, 0);
+                const pathTotal = Object.values(attackPathCount).reduce((a, b) => a + b, 0);
+                const attackTotal = attackResultPlus + attackResultMinus + attackResultEq + attackResultZero;
+                const attackPlusPct = ((attackResultPlus / attackTotal) * 100).toFixed(1) || 0;
+
+                let passPctStr = '';
+                for (const [k, v] of Object.entries(passCount)) {
+                    passPctStr += `${k}: ${((v / passTotal) * 100).toFixed(1)}% `;
+                }
+
+                let pathPctStr = '';
+                for (const [k, v] of Object.entries(attackPathCount)) {
+                    pathPctStr += `${k}: ${((v / pathTotal) * 100).toFixed(1)}% `;
+                }
+
+                contentHtml += `
+                    <h5>${set.name}</h5>
+                    <p><strong>دریافت‌ها:</strong> +: ${receivePlusPct}% | -: ${receiveMinusPct}% | = (امتیاز مستقیم): ${receiveEqPct}% | /: ${receiveSlashPct}%</p>
+                    <p><strong>تقسیم پاس‌ها به مناطق:</strong> ${passPctStr || 'هیچ'}</p>
+                    <p><strong>مسیر توپ:</strong> ${pathPctStr || 'هیچ'}</p>
+                    <p><strong>موفقیت در حمله:</strong> +: ${attackPlusPct}% | -: ${((attackResultMinus / attackTotal) * 100).toFixed(1)}% | =: ${((attackResultEq / attackTotal) * 100).toFixed(1)}% | 0: ${((attackResultZero / attackTotal) * 100).toFixed(1)}%</p>
+                `;
+            });
+
+            // بخش جدید: موقعیت‌های پاسور و پاس‌های مشابه در تمام ست‌ها
+            contentHtml += '<h4>📊 موقعیت‌های پاسور و پاس‌های مشابه در تمام ست‌ها</h4>';
+            setters.forEach(setter => {
+                let passCountAcrossSets = {};
+                let totalPasses = 0;
+                let passCountPerSet = Array.from({length: currentGame.sets.length}, () => ({}));
+
+                currentGame.sets.forEach((set, setIndex) => {
+                    const data = set.data[setter] || [];
+                    data.forEach(row => {
+                        if (row.pass && row.pass !== '0') {
+                            passCountAcrossSets[row.pass] = (passCountAcrossSets[row.pass] || 0) + 1;
+                            passCountPerSet[setIndex][row.pass] = (passCountPerSet[setIndex][row.pass] || 0) + 1;
+                            totalPasses++;
+                        }
+                    });
+                });
+
+                if (totalPasses > 0) {
+                    let maxPassZone = '';
+                    let maxCount = 0;
+                    let maxPct = 0;
+                    for (const [zone, count] of Object.entries(passCountAcrossSets)) {
+                        if (count > maxCount) {
+                            maxCount = count;
+                            maxPassZone = zone;
+                            maxPct = ((count / totalPasses) * 100).toFixed(1);
+                        }
+                    }
+
+                    // پیدا کردن ست‌هایی که در آن‌ها maxPassZone بیشترین پاس را داشته است
+                    let matchingSets = [];
+                    passCountPerSet.forEach((setCount, setIndex) => {
+                        if (Object.keys(setCount).length > 0) {
+                            let setMaxZone = '';
+                            let setMaxCount = 0;
+                            for (const [zone, count] of Object.entries(setCount)) {
+                                if (count > setMaxCount) {
+                                    setMaxCount = count;
+                                    setMaxZone = zone;
+                                }
+                            }
+                            if (setMaxZone === maxPassZone) {
+                                matchingSets.push(currentGame.sets[setIndex].name);
+                            }
+                        }
+                    });
+
+                    const setsStr = matchingSets.length > 0 ? matchingSets.join(' و ') : 'هیچ';
+                    contentHtml += `<p><strong>${setter}:</strong> بیشترین پاس به منطقه ${maxPassZone} با ${maxPct}% در ست‌های ${setsStr}</p>`;
+                } else {
+                    contentHtml += `<p><strong>${setter}:</strong> هیچ پاسی ثبت نشده</p>`;
+                }
+            });
+
+            const content = document.getElementById('sets-analysis-content');
+            content.innerHTML = contentHtml;
+        }
+
+        // بازگشت به صفحه اول
+        function goBackToMain() {
+            document.getElementById('sets-nav').classList.add('hidden');
+            document.getElementById('set-page').classList.add('hidden');
+            document.getElementById('main-page').classList.remove('hidden');
+            loadAllGames();
+        }
+
+        // بازگشت به ست‌ها
+        function goBackToSets() {
+            document.getElementById('set-page').classList.add('hidden');
+            document.getElementById('sets-nav').classList.remove('hidden');
+            document.getElementById('setter-tables-container').innerHTML = '';
+            updateSetsAnalysis();
+        }
+
+        // ذخیره بازی جاری
+        function saveGameData() {
+            const index = allGames.findIndex(g => g.date === currentGame.date && g.team === currentGame.team);
+            if (index !== -1) {
+                allGames[index] = JSON.parse(JSON.stringify(currentGame));
+            }
+            saveAllGames();
+        }
+
+        // بارگذاری در شروع
+        window.onload = function() {
+            loadAllGames();
+            document.getElementById('game-date').value = toJalali(new Date().toISOString().split('T')[0]);
+        };
+
+        // PWA نصب
+        let deferredPrompt;
+        const installBtn = document.getElementById('pwa-install-btn');
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            installBtn.style.display = 'block';
+            setTimeout(() => {
+                installBtn.style.display = 'none';
+            }, 10000); // 10 ثانیه
+        });
+
+        installBtn.addEventListener('click', () => {
+            installBtn.style.display = 'none';
+            deferredPrompt.prompt();
+            deferredPrompt.userChoice.then((choiceResult) => {
+                if (choiceResult.outcome === 'accepted') {
+                    console.log('کاربر نصب PWA را پذیرفت');
+                } else {
+                    console.log('کاربر نصب PWA را رد کرد');
+                }
+                deferredPrompt = null;
+            });
+        });
+
+        // ثبت Service Worker
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/sw.js').then(() => {
+                console.log('Service Worker ثبت شد');
+            }).catch(err => {
+                console.error('خطا در ثبت Service Worker:', err);
+            });
+        }
+
+        // آفلاین بودن
+        window.addEventListener('offline', () => {
+            alert('برنامه در حالت آفلاین است. داده‌ها در localStorage ذخیره می‌شوند.');
+        });
+
+        // بررسی اتصال هنگام ذخیره
+        function saveGameData() {
+            const index = allGames.findIndex(g => g.date === currentGame.date && g.team === currentGame.team);
+            if (index !== -1) {
+                allGames[index] = JSON.parse(JSON.stringify(currentGame));
+            }
+            localStorage.setItem('volleyballGames', JSON.stringify(allGames));
+            if (!navigator.onLine) {
+                alert('شما آفلاین هستید. داده‌ها به صورت محلی ذخیره شدند.');
+            }
+        }
+    </script>
+</body>
+</html>
